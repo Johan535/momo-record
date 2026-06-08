@@ -1,0 +1,101 @@
+/** 全局样式 - 柔和粉紫色调 */
+page {
+  background-color: #FFF5F8;
+  color: #333333;
+  font-size: 28rpx;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif;
+  box-sizing: border-box;
+}
+
+/* 通用卡片 */
+.card {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin: 24rpx;
+  box-shadow: 0 4rpx 20rpx rgba(255, 107, 157, 0.08);
+}
+
+/* 主按钮 */
+.btn-primary {
+  background: linear-gradient(135deg, #FFB6C1, #D4B8E8);
+  color: #FFFFFF;
+  border-radius: 48rpx;
+  font-size: 30rpx;
+  border: none;
+  padding: 20rpx 0;
+}
+
+.btn-primary::after {
+  border: none;
+}
+
+/* 次要按钮 */
+.btn-secondary {
+  background: #FFF0F5;
+  color: #FF6B9D;
+  border-radius: 48rpx;
+  font-size: 28rpx;
+  border: 2rpx solid #FFB6C1;
+}
+
+.btn-secondary::after {
+  border: none;
+}
+
+/* 空状态 */
+.empty-tip {
+  text-align: center;
+  color: #BBBBBB;
+  padding: 80rpx 0;
+  font-size: 28rpx;
+}
+
+/* 浮动操作按钮 */
+.fab {
+  position: fixed;
+  right: 40rpx;
+  bottom: 40rpx;
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FF6B9D, #C9A0DC);
+  color: #FFFFFF;
+  font-size: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(255, 107, 157, 0.4);
+  z-index: 100;
+}
+
+/* 弹窗遮罩 */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 40rpx;
+  width: 85%;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.modal-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 32rpx;
+  color: #FF6B9D;
+}

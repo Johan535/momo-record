@@ -1,0 +1,58 @@
+<view class="page">
+  <!-- 用户信息 -->
+  <view class="user-card card">
+    <image class="avatar" src="{{userInfo.avatarUrl || '/images/default-avatar.png'}}" mode="aspectFill" bindtap="onGetUserInfo" />
+    <view class="user-info">
+      <text class="nickname">{{userInfo.nickName || '点击设置昵称'}}</text>
+      <text class="tip" bindtap="onGetUserInfo">点击头像更新信息</text>
+    </view>
+  </view>
+
+  <!-- 已绑定状态 -->
+  <view class="partner-card card" wx:if="{{bound}}">
+    <view class="section-title">💕 我的伴侣</view>
+    <view class="partner-info">
+      <image class="partner-avatar" src="{{partnerAvatar || '/images/default-avatar.png'}}" mode="aspectFill" />
+      <text class="partner-name">{{partnerNickName}}</text>
+    </view>
+    <button class="btn-secondary unbind-btn" bindtap="onUnbind">解除绑定</button>
+  </view>
+
+  <!-- 未绑定状态 -->
+  <view class="bind-card card" wx:else>
+    <view class="section-title">💌 绑定情侣</view>
+    <text class="bind-desc">绑定后可共享日记、愿望和情绪便签</text>
+
+    <!-- 生成邀请码 -->
+    <view class="invite-section">
+      <button class="btn-primary" bindtap="generateInviteCode">生成邀请码</button>
+      <view class="invite-code" wx:if="{{inviteCode}}">
+        <text class="code-label">你的邀请码</text>
+        <text class="code-value">{{inviteCode}}</text>
+        <text class="code-copy" bindtap="copyCode">复制</text>
+        <text class="code-tip">将邀请码发给 TA，等待对方输入绑定</text>
+      </view>
+    </view>
+
+    <view class="divider"><text>或</text></view>
+
+    <!-- 输入邀请码 -->
+    <button class="btn-secondary" bindtap="openBindModal">输入邀请码绑定</button>
+  </view>
+</view>
+
+<!-- 输入邀请码弹窗 -->
+<view class="modal-mask" wx:if="{{showBindModal}}" bindtap="closeBindModal">
+  <view class="modal-content" catchtap="">
+    <view class="modal-title">输入邀请码</view>
+    <input
+      class="code-input"
+      type="number"
+      maxlength="6"
+      placeholder="请输入6位邀请码"
+      value="{{inputCode}}"
+      bindinput="onCodeInput"
+    />
+    <button class="btn-primary" bindtap="submitBind">确认绑定</button>
+  </view>
+</view>

@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "diary-card": "/components/diary-card/diary-card"
+  },
+  "navigationBarTitleText": "情侣日记"
+}

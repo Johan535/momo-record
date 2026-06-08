@@ -1,0 +1,98 @@
+.page {
+  padding: 24rpx 0 120rpx;
+}
+
+.mood-item.mine {
+  border-left: 6rpx solid #FFB6C1;
+}
+
+.mood-item.partner {
+  border-left: 6rpx solid #D4B8E8;
+}
+
+.mood-header {
+  display: flex;
+  align-items: center;
+}
+
+.avatar {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  margin-right: 16rpx;
+  background: #FFE4EC;
+}
+
+.mood-meta {
+  flex: 1;
+}
+
+.name {
+  display: block;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #FF6B9D;
+}
+
+.time {
+  font-size: 22rpx;
+  color: #BBB;
+}
+
+.mood-badge {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 8rpx 16rpx;
+  border-radius: 24rpx;
+  font-size: 24rpx;
+}
+
+.mood-message {
+  margin-top: 16rpx;
+  font-size: 28rpx;
+  color: #555;
+  line-height: 1.5;
+  padding-left: 80rpx;
+}
+
+.mood-picker {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 24rpx;
+}
+
+.mood-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx 32rpx;
+  border-radius: 16rpx;
+  border: 2rpx solid transparent;
+}
+
+.mood-option.selected {
+  border-color: #FFB6C1;
+  background: #FFF0F5;
+}
+
+.mood-icon {
+  font-size: 48rpx;
+}
+
+.mood-name {
+  font-size: 24rpx;
+  color: #666;
+  margin-top: 8rpx;
+}
+
+.textarea {
+  width: 100%;
+  height: 120rpx;
+  background: #F8F8F8;
+  border-radius: 12rpx;
+  padding: 16rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+  margin-bottom: 24rpx;
+}

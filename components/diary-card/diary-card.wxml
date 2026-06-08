@@ -1,0 +1,21 @@
+<view class="diary-card card">
+  <view class="header">
+    <image class="avatar" src="{{diary.authorAvatarUrl || '/images/default-avatar.png'}}" mode="aspectFill" />
+    <view class="info">
+      <text class="nickname">{{diary.authorNickName || '匿名'}}</text>
+      <text class="time">{{timeText}}</text>
+    </view>
+  </view>
+  <view class="content">{{diary.content}}</view>
+  <view class="images" wx:if="{{diary.images && diary.images.length > 0}}">
+    <image
+      wx:for="{{diary.images}}"
+      wx:key="*this"
+      class="image-item {{diary.images.length === 1 ? 'single' : ''}}"
+      src="{{item}}"
+      mode="aspectFill"
+      data-url="{{item}}"
+      bindtap="previewImage"
+    />
+  </view>
+</view>

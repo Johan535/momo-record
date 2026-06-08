@@ -1,0 +1,54 @@
+<view class="page">
+  <!-- Tab 切换 -->
+  <view class="tabs">
+    <view class="tab {{activeTab === 'pending' ? 'active' : ''}}" data-tab="pending" bindtap="switchTab">
+      未完成 ({{pendingList.length}})
+    </view>
+    <view class="tab {{activeTab === 'done' ? 'active' : ''}}" data-tab="done" bindtap="switchTab">
+      已完成 ({{doneList.length}})
+    </view>
+  </view>
+
+  <!-- 未完成列表 -->
+  <block wx:if="{{activeTab === 'pending'}}">
+    <view class="empty-tip" wx:if="{{pendingList.length === 0}}">还没有愿望，许一个吧 ⭐</view>
+    <view class="wish-item card" wx:for="{{pendingList}}" wx:key="_id">
+      <view class="wish-content">{{item.content}}</view>
+      <view class="wish-date" wx:if="{{item.targetDate}}">目标：{{item.targetDate}}</view>
+      <view class="wish-actions">
+        <text class="action-done" data-id="{{item._id}}" bindtap="markDone">✓ 完成</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- 已完成列表 -->
+  <block wx:if="{{activeTab === 'done'}}">
+    <view class="empty-tip" wx:if="{{doneList.length === 0}}">已完成的愿望会出现在这里</view>
+    <view class="wish-item card done" wx:for="{{doneList}}" wx:key="_id">
+      <view class="wish-content">{{item.content}}</view>
+      <view class="wish-actions">
+        <text class="action-undo" data-id="{{item._id}}" bindtap="markUndone">撤销</text>
+      </view>
+    </view>
+  </block>
+
+  <view class="fab" bindtap="openAddModal">+</view>
+</view>
+
+<!-- 添加愿望弹窗 -->
+<view class="modal-mask" wx:if="{{showModal}}" bindtap="closeModal">
+  <view class="modal-content" catchtap="">
+    <view class="modal-title">添加愿望</view>
+    <view class="form-item">
+      <text class="label">愿望描述</text>
+      <textarea class="textarea" placeholder="想一起做的事..." value="{{formContent}}" bindinput="onContentInput" />
+    </view>
+    <view class="form-item">
+      <text class="label">目标日期（可选）</text>
+      <picker mode="date" value="{{formTargetDate}}" bindchange="onDateChange">
+        <view class="input picker">{{formTargetDate || '不设置'}}</view>
+      </picker>
+    </view>
+    <button class="btn-primary" bindtap="submitAdd">添加</button>
+  </view>
+</view>

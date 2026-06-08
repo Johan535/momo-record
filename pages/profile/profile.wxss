@@ -1,0 +1,146 @@
+.page {
+  padding-bottom: 40rpx;
+}
+
+.user-card {
+  display: flex;
+  align-items: center;
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  margin-right: 24rpx;
+  border: 4rpx solid #FFB6C1;
+  background: #FFE4EC;
+}
+
+.nickname {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.tip {
+  font-size: 24rpx;
+  color: #BBB;
+  margin-top: 8rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #FF6B9D;
+  margin-bottom: 24rpx;
+}
+
+.partner-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 32rpx;
+}
+
+.partner-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+  background: #F3E8FF;
+}
+
+.partner-name {
+  font-size: 30rpx;
+  color: #666;
+}
+
+.unbind-btn {
+  width: 100%;
+}
+
+.bind-desc {
+  display: block;
+  font-size: 26rpx;
+  color: #999;
+  margin-bottom: 32rpx;
+}
+
+.invite-section {
+  margin-bottom: 24rpx;
+}
+
+.invite-code {
+  text-align: center;
+  margin-top: 32rpx;
+  padding: 32rpx;
+  background: linear-gradient(135deg, #FFF0F5, #F3E8FF);
+  border-radius: 16rpx;
+}
+
+.code-label {
+  display: block;
+  font-size: 24rpx;
+  color: #999;
+}
+
+.code-value {
+  display: block;
+  font-size: 64rpx;
+  font-weight: 700;
+  color: #FF6B9D;
+  letter-spacing: 16rpx;
+  margin: 16rpx 0;
+}
+
+.code-copy {
+  display: inline-block;
+  font-size: 26rpx;
+  color: #C9A0DC;
+  padding: 8rpx 24rpx;
+  border: 2rpx solid #D4B8E8;
+  border-radius: 24rpx;
+}
+
+.code-tip {
+  display: block;
+  font-size: 22rpx;
+  color: #BBB;
+  margin-top: 16rpx;
+}
+
+.divider {
+  text-align: center;
+  margin: 32rpx 0;
+  position: relative;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 40%;
+  height: 1rpx;
+  background: #EEE;
+}
+
+.divider::before { left: 0; }
+.divider::after { right: 0; }
+
+.divider text {
+  color: #CCC;
+  font-size: 24rpx;
+  background: #FFF;
+  padding: 0 16rpx;
+}
+
+.code-input {
+  background: #F8F8F8;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  font-size: 40rpx;
+  text-align: center;
+  letter-spacing: 16rpx;
+  margin-bottom: 32rpx;
+}

@@ -1,0 +1,72 @@
+<view class="page">
+  <!-- 未绑定提示 -->
+  <view class="bind-tip card" wx:if="{{!bound}}">
+    <text class="tip-text">💕 绑定情侣后，即可开始记录你们的甜蜜时光</text>
+    <button class="btn-primary bind-btn" bindtap="goBind">去绑定</button>
+  </view>
+
+  <!-- 情侣头像区域 -->
+  <view class="couple-header">
+    <view class="avatar-wrap" bindtap="onAvatarTap" data-side="me">
+      <image class="avatar" src="{{myAvatar || '/images/default-avatar.png'}}" mode="aspectFill" />
+      <text class="nick">{{myNickName}}</text>
+    </view>
+    <view class="heart">💕</view>
+    <view class="avatar-wrap" bindtap="onAvatarTap" data-side="partner">
+      <image class="avatar" src="{{partnerAvatar || '/images/default-avatar.png'}}" mode="aspectFill" />
+      <text class="nick">{{partnerNickName}}</text>
+    </view>
+  </view>
+
+  <!-- 在一起天数 -->
+  <view class="days-card card" wx:if="{{bound}}">
+    <text class="days-label">在一起</text>
+    <text class="days-num">{{daysTogether}}</text>
+    <text class="days-unit">天</text>
+    <view class="edit-link" bindtap="openEditModal">编辑资料 ✏️</view>
+  </view>
+  <view class="days-card card" wx:else>
+    <text class="days-label">在一起</text>
+    <text class="days-num">?</text>
+    <text class="days-unit">天</text>
+  </view>
+
+  <!-- 今日心动任务 -->
+  <view class="task-card card">
+    <view class="task-header">
+      <text class="task-title">✨ 今日心动任务</text>
+      <text class="task-refresh" bindtap="refreshTask">换一换</text>
+    </view>
+    <text class="task-content">{{dailyTask}}</text>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="quick-nav card">
+    <view class="nav-item" bindtap="goMood">
+      <text class="nav-icon">💌</text>
+      <text class="nav-text">情绪便签</text>
+    </view>
+  </view>
+</view>
+
+<!-- 编辑资料弹窗 -->
+<view class="modal-mask" wx:if="{{showEditModal}}" bindtap="closeEditModal">
+  <view class="modal-content" catchtap="">
+    <view class="modal-title">编辑情侣资料</view>
+    <view class="form-item">
+      <text class="label">我的昵称</text>
+      <input class="input" value="{{editMyNickName}}" bindinput="onEditMyNickName" />
+    </view>
+    <view class="form-item">
+      <text class="label">TA 的昵称</text>
+      <input class="input" value="{{editPartnerNickName}}" bindinput="onEditPartnerNickName" />
+    </view>
+    <view class="form-item">
+      <text class="label">在一起日期</text>
+      <picker mode="date" value="{{editStartDate}}" bindchange="onEditStartDateChange">
+        <view class="picker-val">{{editStartDate || '请选择日期'}}</view>
+      </picker>
+    </view>
+    <button class="btn-primary" bindtap="saveProfile">保存</button>
+  </view>
+</view>

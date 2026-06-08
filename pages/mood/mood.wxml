@@ -1,0 +1,51 @@
+<view class="page">
+  <view class="empty-tip" wx:if="{{list.length === 0}}">
+    还没有情绪记录，分享你的心情吧 💌
+  </view>
+
+  <view class="mood-list">
+    <view class="mood-item card {{item.isMe ? 'mine' : 'partner'}}" wx:for="{{list}}" wx:key="_id">
+      <view class="mood-header">
+        <image class="avatar" src="{{item.authorAvatarUrl || '/images/default-avatar.png'}}" mode="aspectFill" />
+        <view class="mood-meta">
+          <text class="name">{{item.isMe ? '我' : item.authorNickName}}</text>
+          <text class="time">{{item.timeText}}</text>
+        </view>
+        <view class="mood-badge" style="background: {{item.moodColor}}20;">
+          <text>{{item.moodIcon}}</text>
+          <text class="mood-label">{{item.moodLabel}}</text>
+        </view>
+      </view>
+      <view class="mood-message" wx:if="{{item.message}}">{{item.message}}</view>
+    </view>
+  </view>
+
+  <view class="fab" bindtap="openSendModal">💌</view>
+</view>
+
+<!-- 发送情绪弹窗 -->
+<view class="modal-mask" wx:if="{{showModal}}" bindtap="closeModal">
+  <view class="modal-content" catchtap="">
+    <view class="modal-title">发送情绪</view>
+    <view class="mood-picker">
+      <view
+        class="mood-option {{selectedMood === item.key ? 'selected' : ''}}"
+        wx:for="{{moodTypes}}"
+        wx:key="key"
+        data-key="{{item.key}}"
+        bindtap="selectMood"
+      >
+        <text class="mood-icon">{{item.icon}}</text>
+        <text class="mood-name">{{item.label}}</text>
+      </view>
+    </view>
+    <textarea
+      class="textarea"
+      placeholder="想说的一句话（可选）"
+      maxlength="100"
+      value="{{message}}"
+      bindinput="onMessageInput"
+    />
+    <button class="btn-primary" bindtap="submitMood">发送</button>
+  </view>
+</view>

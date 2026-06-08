@@ -1,0 +1,62 @@
+.page {
+  padding: 24rpx 0 120rpx;
+}
+
+.write-modal {
+  max-height: 85vh;
+}
+
+.textarea {
+  width: 100%;
+  height: 240rpx;
+  background: #F8F8F8;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+.image-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin: 24rpx 0;
+}
+
+.img-wrap {
+  position: relative;
+  width: 160rpx;
+  height: 160rpx;
+}
+
+.preview {
+  width: 100%;
+  height: 100%;
+  border-radius: 12rpx;
+}
+
+.remove {
+  position: absolute;
+  top: -10rpx;
+  right: -10rpx;
+  width: 40rpx;
+  height: 40rpx;
+  background: rgba(0,0,0,0.5);
+  color: #FFF;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 40rpx;
+  font-size: 28rpx;
+}
+
+.add-img {
+  width: 160rpx;
+  height: 160rpx;
+  border: 2rpx dashed #FFB6C1;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFB6C1;
+  font-size: 48rpx;
+}
